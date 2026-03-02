@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zakat Calculator</title>
+
+<style>
+:root{
+  --primary:#0f5132;
+  --secondary:#d4af37;
+  --bg:#f4f8f6;
+  --card:#ffffff;
+}
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#222;
+}
+header{
+  background:linear-gradient(135deg,var(--primary),#1b7a57);
+  color:#fff;
+  padding:20px;
+  text-align:center;
+}
+header h1{margin:5px 0;font-size:26px}
+header p{margin:5px 0;font-size:15px}
+
+.container{
+  max-width:1100px;
+  margin:auto;
+  padding:15px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:15px;
+  box-shadow:0 6px 18px rgba(0,0,0,.08);
+}
+
+h2{
+  margin-top:0;
+  color:var(--primary);
+  border-bottom:2px solid var(--secondary);
+  padding-bottom:6px;
+}
+
+label{display:block;margin-top:12px;font-weight:600}
+input,select{
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:15px;
+}
+
+.total{
+  font-size:18px;
+  font-weight:bold;
+  margin-top:10px;
+}
+
+.zakat{
+  background:#fff6d8;
+  border:2px dashed var(--secondary);
+  padding:15px;
+  border-radius:12px;
+  text-align:center;
+  font-size:20px;
+}
+
+.badge{
+  display:inline-block;
+  padding:6px 12px;
+  border-radius:20px;
+  font-size:14px;
+  margin-top:8px;
+}
+
+.badge.red{background:#ffe1e1;color:#a40000}
+.badge.green{background:#e3f7ec;color:#0f5132}
+
+button{
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  padding:12px 18px;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+  margin-top:10px;
+}
+button.secondary{
+  background:#25d366;
+}
+
+.footer{
+  text-align:center;
+  padding:15px;
+  font-size:14px;
+  color:#555;
+}
+
+/* Deeni Masail Box */
+.masail{
+  background:#eefaf4;
+  border-left:6px solid var(--primary);
+}
+.masail h3{
+  margin-top:0;
+  color:var(--primary);
+}
+.masail p{
+  font-size:16px;
+  line-height:1.6;
+}
+.phone{
+  font-size:18px;
+  font-weight:bold;
+  color:#0f5132;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <p style="font-size:20px">وَأَقِيمُوا الصَّلَاةَ وَآتُوا الزَّكَاةَ</p>
+  <h1>Know Your Zakat Today</h1>
+  <p>Hijri Date (Global): 12 Ramadan 1447 AH</p>
+  <p style="font-size:13px">Guidance: Enter values as on your Zakat due date. Zakat is due only if net wealth ≥ Nisab and held for 1 Hijri year.</p>
+</header>
+
+<div class="container">
+
+  <!-- Deeni Masail -->
+  <div class="card masail">
+    <h3>📌 Deeni Masail (Doubts)</h3>
+    <p>
+      You can ask Deeni Masail (Doubts) with<br>
+      <strong>Mufti Sahab Abdul Mujeeb</strong>
+    </p>
+    <p class="phone">📞 +91 91548 38231</p>
+  </div>
+
+  <!-- Personal Assets -->
+  <div class="card">
+    <h2>Personal Assets</h2>
+
+    <label>Optional Name</label>
+    <input type="text" placeholder="Your name (optional for PDF)">
+
+    <div class="grid">
+      <div>
+        <label>Gold (grams)</label>
+        <input type="number" value="0">
+      </div>
+      <div>
+        <label>Gold Purity</label>
+        <select>
+          <option>24K (Pure)</option>
+          <option selected>22K (Common Jewellery)</option>
+          <option>18K</option>
+        </select>
+      </div>
+      <div>
+        <label>Gold Price (per gram)</label>
+        <input type="number" value="15865">
+      </div>
+
+      <div>
+        <label>Silver (grams)</label>
+        <input type="number" value="0">
+      </div>
+      <div>
+        <label>Silver Price (per gram)</label>
+        <input type="number" value="300">
+      </div>
+
+      <div>
+        <label>Cash in Hand</label>
+        <input type="number" value="0">
+      </div>
+      <div>
+        <label>Bank Balance / Savings</label>
+        <input type="number" value="0">
+      </div>
+      <div>
+        <label>Receivables (owed to you)</label>
+        <input type="number" value="0">
+      </div>
+      <div>
+        <label>Investments / Shares / Mutual Funds</label>
+        <input type="number" value="0">
+      </div>
+      <div>
+        <label>Crypto / Digital Assets</label>
+        <input type="number" value="0">
+      </div>
+      <div>
+        <label>Other Liquid Wealth</label>
+        <input type="number" value="0">
+      </div>
+      <div>
+        <label>Total Personal Liabilities</label>
+        <input type="number" value="0">
+      </div>
+    </div>
+
+    <p class="total">Total Personal Assets: ₹0.00</p>
+    <p class="total">Personal Net: ₹0.00</p>
+  </div>
+
+  <!-- Business Assets -->
+  <div class="card">
+    <h2>Business Assets</h2>
+
+    <div class="grid">
+      <div><label>Closing Stock (sale value)</label><input type="number" value="0"></div>
+      <div><label>Raw Materials</label><input type="number" value="0"></div>
+      <div><label>Finished Goods</label><input type="number" value="0"></div>
+      <div><label>Business Cash</label><input type="number" value="0"></div>
+      <div><label>Business Bank Balance</label><input type="number" value="0"></div>
+      <div><label>Customer Receivables</label><input type="number" value="0"></div>
+      <div><label>Business Current Liabilities</label><input type="number" value="0"></div>
+    </div>
+
+    <p class="total">Total Business Assets: ₹0.00</p>
+    <p class="total">Business Net: ₹0.00</p>
+  </div>
+
+  <!-- Zakat -->
+  <div class="card zakat">
+    TOTAL ZAKAT PAYABLE: ₹0.00 <br>
+    <span class="badge red">❌ Below Nisab → No Zakat due currently</span>
+    <p style="font-size:14px;margin-top:10px">
+      Nisab (Silver basis): ≈ ₹1,83,708.00 (612.36 g)<br>
+      Nisab (Gold basis): ≈ ₹13,87,870.20 (87.48 g)
+    </p>
+    <button>Download Professional PDF</button><br>
+    <button class="secondary">Share on WhatsApp</button>
+  </div>
+
+</div>
+
+<div class="footer">
+  © Zakat Calculator | Simple • Secure • Islamic
+</div>
+
+</body>
+</html>
